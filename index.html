@@ -248,6 +248,7 @@ const SITE = {
     { cat: "Hospitality",  title: "Surna Kutir — Reel 1", wide: true, video: "videos/surna-kutir-reel-1.mp4", preview: "videos/surna-kutir-reel-1-preview.mp4", poster: "videos/surna-kutir-reel-1.jpg", link: "#" },
     { cat: "Hospitality",  title: "Surna Kutir — Reel 2", video: "videos/surna-kutir-reel-2.mp4", preview: "videos/surna-kutir-reel-2-preview.mp4", poster: "videos/surna-kutir-reel-2.jpg", link: "#" },
     { cat: "Hospitality",  title: "Surna Kutir — Reel 3", video: "videos/surna-kutir-reel-3.mp4", preview: "videos/surna-kutir-reel-3-preview.mp4", poster: "videos/surna-kutir-reel-3.jpg", link: "#" },
+    { cat: "Hospitality",  title: "Kumbh Village Luxury Tents", video: "./videos/kumbh-village-luxury-tents.mp4", preview: "./videos/kumbh-village-luxury-tents-preview.mp4", poster: "./videos/kumbh-village-luxury-tents.jpg", link: "#" },
     { cat: "Hospitality",  title: "Food & Spices", video: "videos/hospitality-spices.mp4", preview: "videos/hospitality-spices-preview.mp4",   poster: "videos/hospitality-spices.jpg",   link: "#" },
     { cat: "Storytelling", title: "Smart Garage — Owner’s Story", video: "videos/story-smart-garage-owner.mp4", preview: "videos/story-smart-garage-owner-preview.mp4", poster: "videos/story-smart-garage-owner.jpg", link: "#" },
     { cat: "Storytelling", title: "Restoring the First", video: "videos/story-restoring-the-first.mp4", preview: "videos/story-restoring-the-first-preview.mp4", poster: "videos/story-restoring-the-first.jpg", link: "#" },
@@ -275,7 +276,7 @@ $('#heroText').innerHTML = SITE.hero.split(' ').map(w =>
   `<span class="w${SITE.highlight.toLowerCase().split(' ').includes(w.toLowerCase()) ? ' hi' : ''}">${esc(w)}</span>`).join(' ');
 // split the highlighted words into letters so they can ignite one by one
 document.querySelectorAll('.hero .w.hi').forEach(w => { const t = w.textContent; w.setAttribute('aria-label', t); w.innerHTML = [...t].map(c => `<span class="ch" aria-hidden="true">${esc(c)}</span>`).join(''); });
-const src = p => SITE.VIDEO_BASE ? SITE.VIDEO_BASE + String(p).split('/').pop() : p;   // cloud link if VIDEO_BASE is set, else local path
+const src = p => (SITE.VIDEO_BASE && !String(p).startsWith('./')) ? SITE.VIDEO_BASE + String(p).split('/').pop() : p;   // cloud link if VIDEO_BASE is set, else local path (paths starting with ./ always load from this site)
 const card = (w,i) => `
   <a class="gcard${w.video ? ' vid' : ''}${w.wide ? ' wide' : ''}" href="${esc(w.link)}" rel="noreferrer"${w.video ? ` data-full="${esc(src(w.video))}" data-poster="${esc(w.poster ? src(w.poster) : '')}"` : ''}>
     <div class="media">
